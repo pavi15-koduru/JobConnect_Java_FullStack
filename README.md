@@ -2,23 +2,19 @@
 
 **Developed by Pavithra Koduru**
 
+## Live demo
+
+**https://jobconnect-java-demo.onrender.com**
+
+This is a no-cost demonstration deployment on Render Free. It may take about a minute to wake after 15 minutes without traffic. The demo uses an in-memory H2 database, so accounts and applications reset whenever the service sleeps or restarts. The full project, including MySQL support, is in [`JobConnect_New`](./JobConnect_New/). See its [README](./JobConnect_New/README.md) for local setup and database options.
+
 ## Current complete implementation
 
-The complete Java 21 / Spring Boot job portal is in [`JobConnect_New`](./JobConnect_New/). See its [README](./JobConnect_New/README.md) for Windows setup and run instructions. It supports MySQL and includes an H2 development profile for a local demo.
-
-The application has not been redeployed after the Railway service ended, so there is no active public website link at this time. To demo it locally, follow the setup instructions in `JobConnect_New/README.md` and open `http://localhost:8080` on the same computer.
-
-## Features
-
-- Seeker registration and login with BCrypt password hashing.
-- Search and browse listings, view job descriptions, and submit applications.
-- A seeker dashboard for submitted applications.
-- An admin dashboard to add, edit, and remove job listings.
-- Responsive Thymeleaf interface, form validation, and JPA-created tables.
+The complete Java 21 / Spring Boot job portal is in [`JobConnect_New`](./JobConnect_New/). It provides seeker registration and login with BCrypt password hashing, searchable listings, job details, applications, a seeker dashboard, and an admin dashboard for managing listings. It uses Thymeleaf and creates tables automatically with JPA.
 
 ## Project structure
 
-- `JobConnect_New/` — current complete implementation and Windows instructions.
+- `JobConnect_New/` — current complete implementation, deployment Dockerfile, and setup instructions.
 - Root-level source files — original project version.
 
 ## Author
