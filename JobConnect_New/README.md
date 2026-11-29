@@ -61,6 +61,16 @@ Open **http://localhost:8080**. Register a seeker account to try applications an
 
 The MySQL database name is `jobconnect`. JPA creates and updates the `app_users`, `jobs`, and `job_applications` tables at startup. The user and admin passwords are environment variables; no credentials are stored in source files. The admin account is provisioned on the first start when the admin email and a password of at least 12 characters are set.
 
+## Free public demo (Render)
+
+`Dockerfile` is ready for Render. For a no-cost demo deployment, choose **Free** and set `SPRING_PROFILES_ACTIVE=dev`; this uses H2 so there is no database bill or MySQL account to set up. Add `JOBCONNECT_ADMIN_EMAIL` and a unique `JOBCONNECT_ADMIN_PASSWORD` of at least 12 characters in Render's environment settings.
+
+Render free web services sleep after 15 minutes without traffic and may take about a minute to wake. The H2 demo database is in memory, so accounts and applications reset whenever the service sleeps or restarts. The MySQL profile remains available for persistent database hosting.
+
+Steps: create a Render Web Service from this GitHub repository, set **Root Directory** to `JobConnect_New`, choose the Docker runtime and Free instance, add the environment variables above, and deploy. Render provides a public `onrender.com` link after deployment.
+
+For a free MySQL-compatible database instead of H2, TiDB Cloud Starter currently provides a monthly free quota (5 GiB row storage and 50 million request units for eligible instances). Create the `jobconnect` database, then set `DB_URL` to `jdbc:mysql://<host>:4000/jobconnect?sslMode=VERIFY_IDENTITY&serverTimezone=UTC`, `DB_USERNAME` to the generated `<prefix>.root` username, and `DB_PASSWORD` to the generated password. Stay within its free quotas; over-quota requests are restricted unless billing is enabled.
+
 For a MySQL server on a different host or port, set `DB_URL`, for example:
 
 ```powershell
